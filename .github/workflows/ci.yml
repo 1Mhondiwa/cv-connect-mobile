@@ -2,30 +2,34 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main]
   pull_request:
-    branches: [main, develop]
-  workflow_dispatch:
+    branches: [main]
 
+# A newer push to the same branch makes the older run pointless
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - name: Expo doctor
+      - name: Check the Expo project
         run: npx expo-doctor
-      - name: Validate public config
-        run: npx expo config --type public > /dev/null
-
-# Note: no web export step. The app depends on native-only modules
-# (react-native-pdf, react-native-webrtc) that cannot bundle for web.
-# Native builds are done via EAS, not GitHub Actions runners.
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Bundle for both phones
+        run: npx expo export --platform android --platform ios
