@@ -30,7 +30,7 @@ appId: com.cvconnect.mobile
 - assertVisible: "Unmute"
 - tapOn: "Turn off camera"
 - assertVisible: "Turn on camera"
-- tapOn: "Leave interview"
+- tapOn: "Close"
 - extendedWaitUntil:
     visible: "Still to come"
     timeout: 30000
