@@ -1,20 +1,17 @@
-// eslint.config.js — Expo flat config
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
+const globals = require('globals');
 
 module.exports = defineConfig([
+  { ignores: ['dist/*', 'coverage/*'] },
   expoConfig,
   {
-    ignores: ['dist/*', 'node_modules/*'],
-  },
-  {
     rules: {
-      'no-unused-vars': ['warn', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }],
-      'import/no-unresolved': 'off',
-      // Relax some react-hooks rules for incremental adoption — these were all errors in the initial 325-issue baseline
-      'react-hooks/set-state-in-effect': 'warn',
-      'react-hooks/immutability': 'warn',
-      'react-hooks/purity': 'warn',
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      'react/prop-types': 'off',
+      // axios.create is the documented way
+      'import/no-named-as-default-member': 'off',
     },
   },
+  { files: ['tests/**'], languageOptions: { globals: globals.jest } },
 ]);

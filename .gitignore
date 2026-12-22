@@ -31,3 +31,8 @@ Thumbs.db
 
 # agent instructions
 AGENTS.md
+
+# made by expo prebuild and the tests
+/android/
+/ios/
+coverage/
