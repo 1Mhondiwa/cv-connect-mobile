@@ -1,61 +1,60 @@
-# CV-Connect Mobile
+# CV Connect Mobile
 
 [![CI](https://github.com/1Mhondiwa/cv-connect-mobile/actions/workflows/ci.yml/badge.svg)](https://github.com/1Mhondiwa/cv-connect-mobile/actions/workflows/ci.yml)
+[![Android](https://github.com/1Mhondiwa/cv-connect-mobile/actions/workflows/android.yml/badge.svg)](https://github.com/1Mhondiwa/cv-connect-mobile/actions/workflows/android.yml)
 
-The iOS and Android app for [CV-Connect](https://cv-connect-app.vercel.app), a platform where companies find and hire freelancers.
+The iPhone and Android app for CV Connect, a platform where companies find and hire freelancers.
 
-Part of a three-repo project: [API](https://github.com/1Mhondiwa/cv-connect-backend) · [Web](https://github.com/1Mhondiwa/cv-connect-frontend) · **Mobile**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.webp">
+  <img src="docs/screenshot.webp" alt="A company's overview, requests and interviews in the CV Connect app">
+</picture>
+
+Part of a three-repo project: [API](https://github.com/1Mhondiwa/cv-connect-backend) · [Web](https://github.com/1Mhondiwa/cv-connect-frontend) ([live site](https://cv-connect-app.vercel.app)) · **Mobile**
+
+**No account needed:** the sign-in screen has a demo for a company and for a freelancer, filled with invented people.
 
 ## What it does
 
-- Separate navigation for freelancers, companies and admins
-- CV upload and in-app viewing
-- Real-time messaging over Socket.io
-- Video interviews over WebRTC
-- Layouts that adapt to phones and tablets
+- **Freelancers** upload a CV, keep their profile current, answer interview invitations, and return signed contracts
+- **Companies** describe the work, compare the people recommended to them, interview them and hire them
+- **Staff** review companies, recommend freelancers for a request, and keep internal notes
+- **Everyone** gets live messages with typing and unread counts, and one-to-one video interviews with people on a phone or on the web
 
-## Stack
+## How it is built
 
-React Native 0.81, Expo 54, Redux Toolkit, React Navigation, Socket.io, WebRTC
+Expo 54, React Native, React Navigation, TanStack Query, Socket.io, WebRTC, Jest and Testing Library.
+
+- Screens are built only from the components in `src/components/ui`, with light and dark mode
+- One folder per feature, and one list that decides which tabs each role sees
+- The sign-in is kept in the phone's encrypted storage
+- The live connection rests while the app is in the background, except during a call
+
+[ARCHITECTURE.md](ARCHITECTURE.md) explains the structure and the decisions behind it.
 
 ## Run it locally
 
-You need Node.js 20, a running [CV-Connect API](https://github.com/1Mhondiwa/cv-connect-backend), and Xcode or Android Studio.
+You need Node.js 22.12 or later, and Android Studio or Xcode.
 
 ```bash
 git clone https://github.com/1Mhondiwa/cv-connect-mobile.git
 cd cv-connect-mobile
 npm install
+npm run android   # or: npm run ios
 ```
 
-Set `API_BASE_URL` for `development` in `src/config/config.js` to your API's address, then build the app:
+It uses the live API and its demo. To use your own [CV Connect API](https://github.com/1Mhondiwa/cv-connect-backend), copy `.env.example` to `.env` and change `EXPO_PUBLIC_API_URL`.
+
+Without Android Studio or Xcode, `npm run web` opens the same screens in a browser. This needs your own API, started with `MOBILE_URL=http://localhost:8081`.
+
+## Tests and quality
 
 ```bash
-npx expo run:android   # or: npx expo run:ios
+npm test          # Jest and Testing Library
+npm run lint      # fails on any warning
 ```
 
-> Video calls and the PDF viewer use native modules, so the full app needs a development build and won't run in Expo Go.
-
-## Project structure
-
-```
-src/
-├── screens/      Screens by role: freelancer, associate, admin
-├── navigation/   Tab and stack navigators
-├── components/   Shared, responsive UI
-├── services/     API, sockets and WebRTC
-├── store/        Redux Toolkit slices
-└── config/       API settings per environment
-```
-
-## Quality checks
-
-```bash
-npm run lint
-npx expo-doctor
-```
-
-CI runs Expo Doctor and validates the app config. Automated tests haven't been added yet.
+CI also checks the Expo project and bundles it for both phones. A second workflow builds the real Android app and walks through the demo on an emulator with [Maestro](https://maestro.dev). The built app is attached to each run.
 
 ## License
 
