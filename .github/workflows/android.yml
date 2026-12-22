@@ -66,6 +66,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          emulator-options: -no-window -no-snapshot-save -no-boot-anim -noaudio -gpu swiftshader_indirect -camera-back emulated -camera-front emulated
           script: |
             adb install android/app/build/outputs/apk/release/app-release.apk
             maestro test .maestro --test-output-dir maestro-results || (adb logcat -d '*:E' | tail -200; exit 1)
