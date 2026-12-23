@@ -12,6 +12,8 @@ The iPhone and Android app for CV Connect, a platform where companies find and h
 
 Part of a three-repo project: [API](https://github.com/1Mhondiwa/cv-connect-backend) · [Web](https://github.com/1Mhondiwa/cv-connect-frontend) ([live site](https://cv-connect-app.vercel.app)) · **Mobile**
 
+**[Open the app in your browser](https://cv-connect-mobile.vercel.app)**, on a phone or a computer. On an iPhone, choose Share, then *Add to Home Screen*, and it opens like an installed app.
+
 **No account needed:** the sign-in screen has a demo for a company and for a freelancer, filled with invented people.
 
 ## What it does
@@ -54,7 +56,7 @@ npm test          # Jest and Testing Library
 npm run lint      # fails on any warning
 ```
 
-CI also checks the Expo project and bundles it for both phones. A second workflow builds the real Android app and walks through the demo on an emulator with [Maestro](https://maestro.dev). The built app is attached to each run.
+CI also checks the Expo project and bundles it for both phones. Two slower workflows build the real apps and walk through the demo with [Maestro](https://maestro.dev), on an Android emulator and an iPhone simulator.
 
 ## License
 
