@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Field, Fill, Row, useNotify, useStyles } from '../../components/ui';
 import { errorMessage } from '../../lib/format';
 
@@ -8,6 +8,7 @@ const createStyles = (colors) => ({ bar: { padding: 12, borderTopWidth: 1, borde
 
 const MessageForm = ({ onSend, onTyping }) => {
   const styles = useStyles(createStyles);
+  const { bottom } = useSafeAreaInsets();
   const { notify } = useNotify();
   const [draft, setDraft] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -27,7 +28,7 @@ const MessageForm = ({ onSend, onTyping }) => {
   };
 
   return (
-    <SafeAreaView edges={['bottom']} style={styles.bar}>
+    <View style={[styles.bar, { paddingBottom: 12 + bottom }]}>
       <Row wrap={false}>
         <Fill>
           <Field
@@ -40,7 +41,7 @@ const MessageForm = ({ onSend, onTyping }) => {
         </Fill>
         <View><Button icon="send" label="Send" loading={isSending} disabled={!draft.trim()} onPress={send} /></View>
       </Row>
-    </SafeAreaView>
+    </View>
   );
 };
 
