@@ -13,7 +13,7 @@ const createStyles = (colors) => ({
 const StatCard = ({ icon, label, value, note, onPress }) => {
   const styles = useStyles(createStyles);
   return (
-    <Pressable accessibilityRole={onPress ? 'button' : undefined} accessible disabled={!onPress} onPress={onPress} style={styles.card}>
+    <Pressable accessibilityRole={onPress ? 'button' : undefined} accessible accessibilityLabel={[value ?? '–', label, note].filter(Boolean).join(', ')} disabled={!onPress} onPress={onPress} style={styles.card}>
       <Icon name={icon} size={22} />
       <Text style={styles.value}>{value ?? '–'}</Text>
       <Text variant="label">{label}</Text>
