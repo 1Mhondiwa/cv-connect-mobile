@@ -49,11 +49,14 @@ jobs:
           xcodebuild -version
           xcrun simctl list devices available | tee devices.txt
           echo "PHONE=$(grep -E 'iPhone [0-9]+ Pro Max' devices.txt | tail -1 | grep -oE '[0-9A-F-]{36}')" >> "$GITHUB_ENV"
+      # The keychain, where the sign-in is kept, only opens for a signed app.
+      # Signing locally with "-" is enough for the simulator and needs no Apple account
       - name: Build the app
         run: |
           set -o pipefail
           xcodebuild -workspace ios/CVConnect.xcworkspace -scheme CVConnect -configuration Release \
-            -sdk iphonesimulator -destination "id=$PHONE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO | xcbeautify --quiet
+            -sdk iphonesimulator -destination "id=$PHONE" -derivedDataPath build \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO AD_HOC_CODE_SIGNING_ALLOWED=YES | xcbeautify --quiet
       - name: Install Maestro
         run: |
           curl -fsSL https://get.maestro.mobile.dev | bash
