@@ -1,0 +1,71 @@
+name: iPhone
+
+# Builds the real app and opens it on an iPhone simulator. A simulator has no
+# camera, so the video call is checked by the Android workflow.
+on:
+  push:
+    branches: [main]
+    paths: &app
+      - 'src/**'
+      - 'assets/**'
+      - 'app.json'
+      - 'package-lock.json'
+      - '.maestro/company.yaml'
+      - '.github/workflows/iphone.yml'
+  pull_request:
+    branches: [main]
+    paths: *app
+  workflow_dispatch:
+
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Generate the iPhone project
+        run: npx expo prebuild --platform ios --no-install
+      - name: Install the native libraries
+        working-directory: ios
+        run: pod install
+      - name: Choose the newest large iPhone
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | tee devices.txt
+          echo "PHONE=$(grep -E 'iPhone [0-9]+ Pro Max' devices.txt | tail -1 | grep -oE '[0-9A-F-]{36}')" >> "$GITHUB_ENV"
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/CVConnect.xcworkspace -scheme CVConnect -configuration Release \
+            -sdk iphonesimulator -destination "id=$PHONE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO | xcbeautify --quiet
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Use the app on the simulator
+        run: |
+          xcrun simctl boot "$PHONE"
+          xcrun simctl bootstatus "$PHONE"
+          xcrun simctl install "$PHONE" build/Build/Products/Release-iphonesimulator/CVConnect.app
+          maestro --device "$PHONE" test .maestro/company.yaml --test-output-dir maestro-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-screens
+          path: maestro-results
