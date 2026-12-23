@@ -16,9 +16,10 @@ appId: com.cvconnect.mobile
     timeout: 60000
 - tapOn: "Interviews, tab.*|Interviews"
 - extendedWaitUntil:
-    visible: "Start interview"
+    # Another visitor of the shared demo may have started it already
+    visible: "Start interview|Join call"
     timeout: 30000
-- tapOn: "Start interview"
+- tapOn: "Start interview|Join call"
 - extendedWaitUntil:
     visible: "Waiting for the freelancer.*"
     timeout: 30000

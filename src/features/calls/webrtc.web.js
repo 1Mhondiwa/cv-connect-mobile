@@ -15,13 +15,13 @@ export const openCamera = async () => {
 // A computer has nothing to flip to.
 export const flipCamera = null;
 
-export const VideoView = ({ stream, isSelf = false }) => {
+export const VideoView = ({ stream, isSelf = false, isWhole = false }) => {
   const ref = useRef(null);
   useEffect(() => {
     ref.current.srcObject = stream;
   }, [stream]);
   return createElement('video', {
     ref, autoPlay: true, playsInline: true, muted: isSelf, 'aria-label': isSelf ? 'Your video' : 'Their video',
-    style: { position: 'absolute', width: '100%', height: '100%', objectFit: isSelf ? 'cover' : 'contain', transform: isSelf ? 'scaleX(-1)' : undefined },
+    style: { position: 'absolute', width: '100%', height: '100%', objectFit: isWhole ? 'contain' : 'cover', transform: isSelf ? 'scaleX(-1)' : undefined },
   });
 };

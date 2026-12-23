@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -24,6 +25,8 @@ const explainStatus = (status, other) => ({
 const VideoCall = ({ interview, isCompany, onClose, onEnd }) => {
   useScreenOn();
   const call = useVideoCall(interview.interview_id);
+  // Filling a tall phone cuts off the sides, which matters when a screen is shared
+  const [isWhole, setIsWhole] = useState(false);
   const other = isCompany ? 'freelancer' : 'company';
   const [heading, note] = (call.error ? ['The call could not start', call.error] : explainStatus(call.status, other)) || [];
   const isOver = call.isFinished || Boolean(call.error);
@@ -43,7 +46,7 @@ const VideoCall = ({ interview, isCompany, onClose, onEnd }) => {
       </Row>
 
       <View style={styles.stage}>
-        {call.remoteStream && !isOver && <VideoView stream={call.remoteStream} />}
+        {call.remoteStream && !isOver && <VideoView stream={call.remoteStream} isWhole={isWhole} />}
         {heading && (
           <Stack gap={8} style={styles.message} accessibilityLiveRegion="polite">
             <Text variant="heading" center style={WHITE}>{heading}</Text>
@@ -51,6 +54,11 @@ const VideoCall = ({ interview, isCompany, onClose, onEnd }) => {
             {Boolean(call.error) && <Button variant="quiet" icon="refresh" onPress={call.retry}>Try again</Button>}
             {call.isFinished && <Button variant="quiet" onPress={onClose}>Close</Button>}
           </Stack>
+        )}
+        {call.remoteStream && !isOver && (
+          <View style={styles.fit}>
+            <CallButton icon={isWhole ? 'expand' : 'contract'} label={isWhole ? 'Fill the screen' : 'Show the whole picture'} onPress={() => setIsWhole(!isWhole)} />
+          </View>
         )}
         {call.hasCamera && call.isVideoOn && !isOver && <View style={styles.self}><VideoView stream={call.localStream} isSelf /></View>}
       </View>
@@ -72,6 +80,7 @@ const styles = StyleSheet.create({
   stage: { flex: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', marginHorizontal: 12, borderRadius: 16, backgroundColor: '#171a20' },
   message: { alignItems: 'center', maxWidth: 420, padding: 24, borderRadius: 16, backgroundColor: 'rgba(10, 12, 16, 0.7)' },
   self: { position: 'absolute', right: 12, bottom: 12, width: 110, height: 150, overflow: 'hidden', borderRadius: 12, backgroundColor: '#252a32' },
+  fit: { position: 'absolute', left: 12, bottom: 12 },
   controls: { justifyContent: 'center', padding: 16 },
 });
 

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="The CV Connect app: companies and freelancers, from CV to contract. Try the demo without an account." />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171a20" media="(prefers-color-scheme: dark)" />
+    <!-- Lets people add it to their home screen, where it opens like an installed app -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="CV Connect" />
+    <style>
+      /* The app fills the window and scrolls inside itself */
+      html, body, #root { height: 100%; }
+      body { margin: 0; overflow: hidden; }
+      #root { display: flex; }
+    </style>
+  </head>
+  <body>
+    <noscript>CV Connect needs JavaScript.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

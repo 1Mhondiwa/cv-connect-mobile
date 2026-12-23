@@ -68,6 +68,8 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-snapshot-save -no-boot-anim -noaudio -gpu swiftshader_indirect -camera-back emulated -camera-front emulated
           script: |
+            # The emulator's own home screen may freeze, and its warning would cover the app
+            adb shell settings put global hide_error_dialogs 1
             adb install android/app/build/outputs/apk/release/app-release.apk
             maestro test .maestro --test-output-dir maestro-results || (adb logcat -d '*:E' | tail -200; exit 1)
       - uses: actions/upload-artifact@v4

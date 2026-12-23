@@ -1,4 +1,5 @@
 import { Image } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Alert, Button, Card, Field, Row, Screen, Stack, Text } from '../components/ui';
 import DemoButtons from '../features/account/DemoButtons';
 import { useAuth } from '../lib/AuthContext';
@@ -6,13 +7,14 @@ import { requireValues, useForm } from '../lib/useForm';
 
 const SignInScreen = ({ navigation, route }) => {
   const { login } = useAuth();
+  const { top } = useSafeAreaInsets();
   const form = useForm({ email: '', password: '' }, async (values) => {
     requireValues(values, { email: 'Email', password: 'Password' });
     await login(values.email.trim(), values.password);
   });
   return (
     <Screen canRefresh={false}>
-      <Row gap={12} style={{ marginTop: 24 }}>
+      <Row gap={12} style={{ marginTop: top + 16 }}>
         <Image source={require('../../assets/images/icon.png')} style={{ width: 48, height: 48, borderRadius: 12 }} accessible={false} />
         <Text variant="title">CV Connect</Text>
       </Row>

@@ -18,6 +18,6 @@ export const openCamera = async () => {
 export const flipCamera = (track) => track.applyConstraints({ ...CAMERA, facingMode: track.getSettings().facingMode === 'environment' ? 'user' : 'environment' });
 
 // `isSelf` shows a mirror image, and sits above the other video.
-export const VideoView = ({ stream, isSelf = false }) => (
-  <RTCView streamURL={stream.toURL()} style={StyleSheet.absoluteFill} objectFit={isSelf ? 'cover' : 'contain'} mirror={isSelf} zOrder={isSelf ? 1 : 0} />
+export const VideoView = ({ stream, isSelf = false, isWhole = false }) => (
+  <RTCView streamURL={stream.toURL()} style={StyleSheet.absoluteFill} objectFit={isWhole ? 'contain' : 'cover'} mirror={isSelf} zOrder={isSelf ? 1 : 0} />
 );

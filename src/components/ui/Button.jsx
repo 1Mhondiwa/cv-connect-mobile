@@ -23,7 +23,8 @@ const Button = ({ variant = 'primary', icon, loading = false, disabled = false, 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      // Without a name of its own, an iPhone also reads out the icon's character
+      accessibilityLabel={label ?? (typeof children === 'string' ? children : undefined)}
       accessibilityState={{ disabled: isOff, busy: loading }}
       disabled={isOff}
       onPress={onPress}
