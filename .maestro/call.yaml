@@ -1,0 +1,36 @@
+# A company starts a video interview: the camera, the microphone and the call
+# engine exist only in the real app
+appId: com.cvconnect.mobile
+---
+- launchApp:
+    clearState: true
+    permissions:
+      camera: allow
+      microphone: allow
+- extendedWaitUntil:
+    visible: "Look around first"
+    timeout: 60000
+- tapOn: "Try it as a company"
+- extendedWaitUntil:
+    visible: "Recent activity"
+    timeout: 60000
+- tapOn: "Interviews, tab.*|Interviews"
+- extendedWaitUntil:
+    visible: "Start interview"
+    timeout: 30000
+- tapOn: "Start interview"
+- extendedWaitUntil:
+    visible: "Waiting for the freelancer.*"
+    timeout: 30000
+- assertVisible: "Mute"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: call
+- tapOn: "Mute"
+- assertVisible: "Unmute"
+- tapOn: "Turn off camera"
+- assertVisible: "Turn on camera"
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Still to come"
+    timeout: 30000

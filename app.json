@@ -1,44 +1,57 @@
 {
   "expo": {
-    "sdkVersion": "54.0.0",
-    "name": "CV Connect Mobile",
+    "name": "CV Connect",
     "slug": "cv-connect-mobile",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "version": "2.0.0",
+    "scheme": "cvconnect",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/images/icon.png",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.cvconnect.mobile"
     },
     "android": {
       "package": "com.cvconnect.mobile",
-      "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.VIBRATE",
-        "android.permission.WAKE_LOCK"
-      ]
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/icon.png"
     },
     "plugins": [
-      "expo-secure-store",
+      "expo-font",
+      ["expo-secure-store", { "faceIDPermission": false }],
+      "expo-web-browser",
+      "@react-native-community/datetimepicker",
       [
-        "expo-notifications",
+        "expo-splash-screen",
         {
-          "color": "#FF6B35",
-          "defaultChannel": "default"
+          "image": "./assets/images/adaptive-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#ffffff",
+          "dark": { "backgroundColor": "#0f1115" }
         }
       ],
-      "expo-audio",
-      "expo-asset"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "550e8400-e29b-41d4-a716-446655440000"
-      },
-      "environment": "development"
-    }
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CV Connect uses your photos so you can choose a profile picture.",
+          "cameraPermission": "CV Connect uses your camera for video interviews.",
+          "microphonePermission": "CV Connect uses your microphone for video interviews."
+        }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "CV Connect uses your camera for video interviews.",
+          "microphonePermission": "CV Connect uses your microphone for video interviews."
+        }
+      ]
+    ]
   }
 }

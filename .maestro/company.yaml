@@ -1,0 +1,29 @@
+# A company looks around the demo, and the sign-in survives a restart
+appId: com.cvconnect.mobile
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Look around first"
+    timeout: 60000
+- takeScreenshot: sign-in
+- tapOn: "Try it as a company"
+- extendedWaitUntil:
+    visible: "Recent activity"
+    timeout: 60000
+- takeScreenshot: overview
+- tapOn: "Requests, tab.*|Requests"
+- extendedWaitUntil:
+    visible: "See 3 recommendations"
+    timeout: 30000
+- tapOn: "See 3 recommendations"
+- extendedWaitUntil:
+    visible: "Amara Okafor"
+    timeout: 30000
+- takeScreenshot: recommendations
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Recent activity"
+    timeout: 60000
